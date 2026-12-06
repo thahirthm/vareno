@@ -1,7 +1,7 @@
 import type { CoreValue } from "@/types";
 
-/** Replace with the final production domain before launch. */
-export const SITE_URL = "https://www.varenodevelopers.com";
+/** Production domain (configured in Vercel). */
+export const SITE_URL = "https://varenodevelopers.com";
 
 export const company = {
   name: "VARENO DEVELOPERS",
