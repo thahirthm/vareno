@@ -1,26 +1,152 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ───────────────────────── Design tokens ─────────────────────────
+   Gold is sampled from the VARENO DEVELOPERS logo gradient.
+   Change it here and the whole site follows. */
+@theme {
+  --color-gold: #c0904a;
+  --color-gold-deep: #8f6528; /* AA-contrast gold for small text on white */
+  --color-gold-soft: #e9dcc2;
+  --color-gold-light: #f3e3c1;
+  --color-brown: #4a3108; /* logo wordmark */
+
+  --color-ink: #252525;
+  --color-muted: #777777;
+  --color-line: #eae7e0;
+  --color-cream: #f8f7f3;
+  --color-charcoal: #171717;
+
+  --font-serif: var(--font-quicksand), "Quicksand", system-ui, sans-serif; /* heading face — matches the VARENO wordmark */
+  --font-sans: var(--font-manrope), "Manrope", system-ui, sans-serif;
+
+  --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    font-feature-settings: "ss01", "cv11";
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-gold-light);
+    color: var(--color-charcoal);
+  }
+  :focus-visible {
+    outline: 1.5px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+  [id] {
+    scroll-margin-top: 9rem;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ───────────────────────── Typography system ─────────────────────────
+   Headings use Quicksand, a rounded geometric face echoing the logo wordmark. */
+@utility t-display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 6.4vw, 6.25rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+@utility t-h1 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 4.8vw, 4.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+@utility t-h2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 3.4vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+@utility t-h3 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+@utility t-lead {
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  line-height: 1.75;
+  color: var(--color-muted);
+}
+@utility t-label {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+}
+@utility t-num {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+/* Thin engineering grid used on technical sections */
+@utility bg-blueprint {
+  background-image:
+    linear-gradient(to right, rgb(192 144 74 / 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(192 144 74 / 0.12) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+@utility bg-blueprint-fine {
+  background-image:
+    linear-gradient(to right, rgb(37 37 37 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(37 37 37 / 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Hide GSAP-animated hero elements until JS takes over (avoids a flash). */
+.js [data-gs-hero] {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js [data-gs-hero] {
+    visibility: visible;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ───────── Brand loader ───────── */
+html:not(.js) #site-loader,
+.loader-skip #site-loader {
+  display: none;
+}
+.loader-active body {
+  overflow: hidden;
 }
