@@ -6,7 +6,6 @@ export const contact = {
   address: ["EEDEEYOU Iral, Kacheripadi", "Manjeri, Malappuram District", "Kerala, India"],
   phone: { label: "+91 91439 93444", href: "tel:+919143993444" as string | null },
   email: { label: "info@varenodevelopers.com", href: "mailto:info@varenodevelopers.com" as string | null },
-  hours: ["Monday – Friday: [09:00 – 18:00]", "Saturday: [By appointment]"],
   /**
    * WhatsApp chat button. Set `number` in international format, digits only
    * (country code + number, e.g. "9715XXXXXXXX"). While null, the button opens the Contact page.

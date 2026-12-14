@@ -50,18 +50,23 @@ export default function ContactPage() {
                   ))}
                 </InfoRow>
                 <InfoRow label="Phone">
-                  {contact.phone.href ? <a href={contact.phone.href}>{contact.phone.label}</a> : contact.phone.label}
+                  {contact.phone.href ? <a href={contact.phone.href} className="transition-colors hover:text-gold-deep">{contact.phone.label}</a> : contact.phone.label}
                 </InfoRow>
                 <InfoRow label="Email">
-                  {contact.email.href ? <a href={contact.email.href}>{contact.email.label}</a> : contact.email.label}
+                  {contact.email.href ? <a href={contact.email.href} className="break-all transition-colors hover:text-gold-deep">{contact.email.label}</a> : contact.email.label}
                 </InfoRow>
-                <InfoRow label="Hours">
-                  {contact.hours.map((h) => (
-                    <span key={h} className="block">
-                      {h}
-                    </span>
-                  ))}
-                </InfoRow>
+                {contact.whatsapp.number && (
+                  <InfoRow label="WhatsApp">
+                    <a
+                      href={`https://wa.me/${contact.whatsapp.number}?text=${encodeURIComponent(contact.whatsapp.message)}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="transition-colors hover:text-gold-deep"
+                    >
+                      Chat with us
+                    </a>
+                  </InfoRow>
+                )}
                 <InfoRow label="Social">
                   <span className="flex flex-wrap gap-x-5">
                     {socialLinks.map((s) => (
