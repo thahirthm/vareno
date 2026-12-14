@@ -15,14 +15,12 @@ function validate(v: Record<Key, string>): Errors<Key> {
   if (v.name.trim().length < 2) e.name = "Please enter your full name.";
   if (!EMAIL_RE.test(v.email.trim())) e.email = "Please enter a valid email address.";
   if (v.phone.trim() && !PHONE_RE.test(v.phone.trim())) e.phone = "Please enter a valid phone number.";
-  if (v.subject.trim().length < 3) e.subject = "Please add a subject.";
-  if (v.message.trim().length < 20) e.message = "Please write at least 20 characters.";
   return e;
 }
 
 function buildDraft(v: Record<Key, string>): EmailDraft {
   return {
-    subject: `Website enquiry: ${v.subject.trim()}`,
+    subject: v.subject.trim() ? `Website enquiry: ${v.subject.trim()}` : `Website enquiry from ${v.name.trim()}`,
     body: draftBody(
       `Hello ${company.name},`,
       [
@@ -101,8 +99,8 @@ export function ContactForm() {
       <TextField id="contact-company" label="Company Name" autoComplete="organization" value={values.company} onChange={set("company")} />
       <TextField id="contact-email" label="Email Address" type="email" required autoComplete="email" value={values.email} onChange={set("email")} error={errors.email} />
       <TextField id="contact-phone" label="Phone Number" type="tel" autoComplete="tel" value={values.phone} onChange={set("phone")} error={errors.phone} />
-      <TextField id="contact-subject" label="Subject" required value={values.subject} onChange={set("subject")} error={errors.subject} className="md:col-span-2" />
-      <TextArea id="contact-message" label="Message" required value={values.message} onChange={set("message")} error={errors.message} className="md:col-span-2" />
+      <TextField id="contact-subject" label="Subject" value={values.subject} onChange={set("subject")} error={errors.subject} className="md:col-span-2" />
+      <TextArea id="contact-message" label="Message" value={values.message} onChange={set("message")} error={errors.message} className="md:col-span-2" />
       {status === "error" ? (
         <div className="md:col-span-2">
           <SendError gmailHref={gmailUrl(draft)} mailtoHref={mailtoUrl(draft)} email={contact.email.label} />
