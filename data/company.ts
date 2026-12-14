@@ -90,6 +90,25 @@ export const company = {
     ],
   },
 
+  /** Founder's message (About page). Set `name` to show the founder's name in the signature. */
+  founder: {
+    name: "Muhammad Anu Fahis K" as string | null,
+    title: "Founder",
+    quote: "Infrastructure should do more than stand in a city. It should make everyday life better.",
+    message: [
+      "When we started VARENO DEVELOPERS, we began with a simple question: how can the public spaces people use every day become smarter, cleaner and more welcoming?",
+      "Our vision is to transform public spaces into intelligent, sustainable and future-ready environments — places where innovative infrastructure, modern technology and responsible design work together for the communities they serve.",
+      "Our mission shapes how we get there: identifying emerging infrastructure opportunities, turning innovative ideas into practical development concepts, and delivering solutions that improve public convenience and support sustainable urban growth.",
+      "Every concept we develop, from smart bus shelters and digital displays to solar lighting and urban landscaping, is guided by innovation, quality, integrity and a genuine commitment to community. We are building for today, and for the generations who will inherit the cities we help shape.",
+      "Thank you for your interest in VARENO DEVELOPERS. We look forward to building that future together.",
+    ],
+    pillars: [
+      { title: "Vision", text: "Intelligent, sustainable and future-ready public spaces." },
+      { title: "Mission", text: "Practical concepts that improve everyday life." },
+      { title: "Promise", text: "Integrity, quality and long-term community value." },
+    ],
+  },
+
   commitments: [
     "Smarter public infrastructure",
     "Sustainable urban development",

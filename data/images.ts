@@ -13,6 +13,7 @@ const img = (
 ): SiteImage => ({ src: `/images/${name}.webp`, alt, width, height });
 
 export const images = {
+  founder: img("founder", "Muhammad Anu Fahis K, Founder of VARENO DEVELOPERS", 960, 1280),
   heroBoulevard: img(
     "hero-boulevard",
     "Tree-lined modern boulevard at golden hour with a glass bus shelter and landscaped median",

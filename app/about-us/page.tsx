@@ -6,6 +6,7 @@ import { images } from "@/data/images";
 import { serviceHref, services } from "@/data/services";
 import { Container } from "@/components/ui";
 import { Reveal } from "@/components/animations/Reveal";
+import { FounderMessage } from "@/components/sections/FounderMessage";
 import { Block, CardGrid, ClosingCTA, InfoCard, PageHero, SectionHeading, SplitFeature } from "@/components/sections/shared";
 
 export const metadata: Metadata = {
@@ -46,10 +47,12 @@ export default function AboutPage() {
         <p className="t-lead">{company.philosophy.body}</p>
       </SplitFeature>
 
+      <FounderMessage index="03" />
+
       <Block>
         <Container>
           <SectionHeading
-            index="03"
+            index="04"
             label="Our Core Values"
             title={["Principles that guide", "every decision."]}
             description="Six values shape how we plan, design and collaborate on every infrastructure concept."
@@ -68,7 +71,7 @@ export default function AboutPage() {
         <Container>
           <SectionHeading
             light
-            index="04"
+            index="05"
             label="Areas of Focus"
             title={["Seven disciplines.", "One integrated approach."]}
           />
