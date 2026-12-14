@@ -1,7 +1,9 @@
 "use client";
 
 import { useState, type FormEvent, type ReactNode } from "react";
-import { demoFormMessage } from "@/data/contact";
+import { company } from "@/data/company";
+import { contact } from "@/data/contact";
+import { draftBody, gmailUrl, mailtoUrl, openEmailDraft, type DraftTarget, type EmailDraft } from "@/lib/emailDraft";
 import { services } from "@/data/services";
 import { EMAIL_RE, FormSuccess, PHONE_RE, SelectField, SubmitButton, TextArea, TextField, type Errors } from "./fields";
 
@@ -56,10 +58,31 @@ function Group({ index, title, children }: { index: string; title: string; child
   );
 }
 
+function buildDraft(v: Record<Key, string>): EmailDraft {
+  return {
+    subject: `Project enquiry: ${v.service} – ${v.location.trim()}`,
+    body: draftBody(
+      `Hello ${company.name},`,
+      [
+        ["Name", v.name],
+        ["Company / Organization", v.organization],
+        ["Email", v.email],
+        ["Phone", v.phone],
+        ["Project location", v.location],
+        ["Service required", v.service],
+        ["Budget range", v.budget],
+        ["Timeline", v.timeline],
+      ],
+      v.description,
+    ).replace("Message:", "Project description:").replace("website contact form", "website project form"),
+  };
+}
+
+/** Project enquiry form. Opens a pre-filled email: Gmail on computers, the mail app on phones. */
 export function ProjectForm() {
   const [values, setValues] = useState(empty);
   const [errors, setErrors] = useState<Errors<Key>>({});
-  const [done, setDone] = useState(false);
+  const [sent, setSent] = useState<{ target: DraftTarget; draft: EmailDraft } | null>(null);
 
   const set = (k: Key) => (v: string) => {
     setValues((s) => ({ ...s, [k]: v }));
@@ -75,20 +98,35 @@ export function ProjectForm() {
       document.getElementById(`project-${first}`)?.focus();
       return;
     }
-    // Future integration point: send `values` to an API here.
-    setDone(true);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const draft = buildDraft(values);
+    setSent({ target: openEmailDraft(draft), draft });
   };
 
-  if (done)
+  if (sent)
     return (
       <FormSuccess
-        message={demoFormMessage}
+        message={
+          sent.target === "gmail"
+            ? "Your project enquiry is ready in Gmail. Please press Send there to deliver it."
+            : "Your project enquiry is ready in your mail app. Please press Send there to deliver it."
+        }
         onReset={() => {
           setValues(empty);
-          setDone(false);
+          setSent(null);
         }}
-      />
+      >
+        <p className="mt-5 text-sm leading-relaxed text-muted">
+          Didn&rsquo;t open?{" "}
+          <a href={gmailUrl(sent.draft)} target="_blank" rel="noreferrer" className="font-semibold text-ink underline decoration-gold underline-offset-4 hover:text-gold-deep">
+            Open in Gmail
+          </a>{" "}
+          or{" "}
+          <a href={mailtoUrl(sent.draft)} className="font-semibold text-ink underline decoration-gold underline-offset-4 hover:text-gold-deep">
+            use your email app
+          </a>
+          , or write to us directly at {contact.email.label}.
+        </p>
+      </FormSuccess>
     );
 
   return (
@@ -123,7 +161,7 @@ export function ProjectForm() {
 
       <div className="flex flex-col gap-4 border-t border-line pt-10 md:flex-row md:items-center md:justify-between">
         <p className="max-w-sm text-xs text-muted">
-          Demonstration form: details are validated in your browser only and are not transmitted or stored.
+          Submitting opens a pre-filled email to {contact.email.label}. Nothing is stored on this website.
         </p>
         <SubmitButton>Submit Project Enquiry</SubmitButton>
       </div>

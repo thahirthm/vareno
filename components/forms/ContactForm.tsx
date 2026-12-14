@@ -1,7 +1,9 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { demoFormMessage } from "@/data/contact";
+import { company } from "@/data/company";
+import { contact } from "@/data/contact";
+import { draftBody, gmailUrl, mailtoUrl, openEmailDraft, type DraftTarget, type EmailDraft } from "@/lib/emailDraft";
 import { EMAIL_RE, FormSuccess, PHONE_RE, SubmitButton, TextArea, TextField, type Errors } from "./fields";
 
 type Key = "name" | "company" | "email" | "phone" | "subject" | "message";
@@ -17,11 +19,31 @@ function validate(v: Record<Key, string>): Errors<Key> {
   return e;
 }
 
-/** Frontend-only contact form. Structured for a future backend: see `onSubmit`. */
+function buildDraft(v: Record<Key, string>): EmailDraft {
+  return {
+    subject: `Website enquiry: ${v.subject.trim()}`,
+    body: draftBody(
+      `Hello ${company.name},`,
+      [
+        ["Name", v.name],
+        ["Company", v.company],
+        ["Email", v.email],
+        ["Phone", v.phone],
+        ["Subject", v.subject],
+      ],
+      v.message,
+    ),
+  };
+}
+
+/**
+ * Contact form. On submit it opens a pre-filled email to the company:
+ * Gmail compose on computers, the visitor's own mail app on phones.
+ */
 export function ContactForm() {
   const [values, setValues] = useState(empty);
   const [errors, setErrors] = useState<Errors<Key>>({});
-  const [done, setDone] = useState(false);
+  const [sent, setSent] = useState<{ target: DraftTarget; draft: EmailDraft } | null>(null);
 
   const set = (k: Key) => (v: string) => {
     setValues((s) => ({ ...s, [k]: v }));
@@ -37,19 +59,35 @@ export function ContactForm() {
       document.getElementById(`contact-${first}`)?.focus();
       return;
     }
-    // Future integration point: send `values` to an API here.
-    setDone(true);
+    const draft = buildDraft(values);
+    setSent({ target: openEmailDraft(draft), draft });
   };
 
-  if (done)
+  if (sent)
     return (
       <FormSuccess
-        message={demoFormMessage}
+        message={
+          sent.target === "gmail"
+            ? "Your email is ready in Gmail. Please press Send there to deliver your message."
+            : "Your email is ready in your mail app. Please press Send there to deliver your message."
+        }
         onReset={() => {
           setValues(empty);
-          setDone(false);
+          setSent(null);
         }}
-      />
+      >
+        <p className="mt-5 text-sm leading-relaxed text-muted">
+          Didn&rsquo;t open?{" "}
+          <a href={gmailUrl(sent.draft)} target="_blank" rel="noreferrer" className="font-semibold text-ink underline decoration-gold underline-offset-4 hover:text-gold-deep">
+            Open in Gmail
+          </a>{" "}
+          or{" "}
+          <a href={mailtoUrl(sent.draft)} className="font-semibold text-ink underline decoration-gold underline-offset-4 hover:text-gold-deep">
+            use your email app
+          </a>
+          , or write to us directly at {contact.email.label}.
+        </p>
+      </FormSuccess>
     );
 
   return (
@@ -61,7 +99,7 @@ export function ContactForm() {
       <TextField id="contact-subject" label="Subject" required value={values.subject} onChange={set("subject")} error={errors.subject} className="md:col-span-2" />
       <TextArea id="contact-message" label="Message" required value={values.message} onChange={set("message")} error={errors.message} className="md:col-span-2" />
       <div className="flex flex-col gap-4 md:col-span-2 md:flex-row md:items-center md:justify-between">
-        <p className="max-w-sm text-xs text-muted">Demonstration form: no information is transmitted or stored.</p>
+        <p className="max-w-sm text-xs text-muted">Sending opens a pre-filled email to {contact.email.label}. Nothing is stored on this website.</p>
         <SubmitButton>Send Message</SubmitButton>
       </div>
     </form>

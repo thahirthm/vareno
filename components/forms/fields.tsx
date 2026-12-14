@@ -142,13 +142,22 @@ export function SubmitButton({ children }: { children: ReactNode }) {
   );
 }
 
-export function FormSuccess({ message, onReset }: { message: string; onReset: () => void }) {
+export function FormSuccess({
+  message,
+  onReset,
+  children,
+}: {
+  message: string;
+  onReset: () => void;
+  children?: ReactNode;
+}) {
   return (
     <div role="status" className="border border-gold/40 bg-cream p-8 md:p-12">
       <span aria-hidden className="grid size-12 place-items-center rounded-full border border-gold text-gold">
         ✓
       </span>
       <p className="mt-8 font-serif text-2xl leading-snug md:text-3xl">{message}</p>
+      {children}
       <button
         type="button"
         onClick={onReset}

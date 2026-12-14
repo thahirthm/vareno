@@ -22,8 +22,6 @@ export const contact = {
   ],
 };
 
-export const demoFormMessage =
-  "Thank you. Your form has been validated successfully. This is a demonstration form, and no enquiry has been transmitted.";
 
 /** Social profiles that have a real link. */
 export const socialLinks = contact.social.filter((s): s is { label: string; href: string } => Boolean(s.href));
