@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { contact } from "@/data/contact";
+import { contact, socialLinks } from "@/data/contact";
 import { images } from "@/data/images";
 import { Container, Photo } from "@/components/ui";
 import { MaskReveal, Reveal } from "@/components/animations/Reveal";
@@ -64,15 +64,11 @@ export default function ContactPage() {
                 </InfoRow>
                 <InfoRow label="Social">
                   <span className="flex flex-wrap gap-x-5">
-                    {contact.social.map((s) =>
-                      s.href ? (
-                        <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="hover:text-gold-deep">
-                          {s.label}
-                        </a>
-                      ) : (
-                        <span key={s.label}>{s.label}</span>
-                      ),
-                    )}
+                    {socialLinks.map((s) => (
+                      <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="hover:text-gold-deep">
+                        {s.label}
+                      </a>
+                    ))}
                   </span>
                 </InfoRow>
               </dl>

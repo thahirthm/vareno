@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { company } from "@/data/company";
-import { contact } from "@/data/contact";
+import { contact, socialLinks } from "@/data/contact";
 import { allPages, ctaLink } from "@/data/navigation";
 import { serviceHref, services } from "@/data/services";
 import { Container } from "@/components/ui";
@@ -74,19 +74,13 @@ export function Footer() {
             © {year} {company.name}
           </p>
           <ul className="flex gap-6">
-            {contact.social.map((s) =>
-              s.href ? (
-                <li key={s.label}>
-                  <a href={s.href} className="transition-colors hover:text-gold" target="_blank" rel="noreferrer">
-                    {s.label}
-                  </a>
-                </li>
-              ) : (
-                <li key={s.label} title="Link to be added">
+            {socialLinks.map((s) => (
+              <li key={s.label}>
+                <a href={s.href} className="transition-colors hover:text-gold" target="_blank" rel="noreferrer">
                   {s.label}
-                </li>
-              ),
-            )}
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
       </Container>

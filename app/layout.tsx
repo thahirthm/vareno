@@ -7,6 +7,7 @@ import { SiteLoader } from "@/components/layout/SiteLoader";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { MotionProvider } from "@/components/animations/MotionProvider";
 import { SITE_URL, company } from "@/data/company";
+import { socialLinks } from "@/data/contact";
 
 // Heading face: rounded geometric sans that echoes the VARENO wordmark.
 const quicksand = Quicksand({
@@ -52,6 +53,7 @@ const orgJsonLd = {
   logo: `${SITE_URL}/logo/vareno-dark.png`,
   description: company.description,
   slogan: company.tagline,
+  sameAs: socialLinks.map((s) => s.href),
 };
 
 // Runs before paint: enables JS styles and decides whether the brand loader shows

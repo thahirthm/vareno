@@ -15,12 +15,16 @@ export const contact = {
     number: null as string | null,
     message: "Hello VARENO DEVELOPERS, I would like to discuss an infrastructure project.",
   },
+  /** Only entries with an href are shown on the site. */
   social: [
     { label: "LinkedIn", href: null as string | null },
-    { label: "Instagram", href: null as string | null },
-    { label: "Facebook", href: null as string | null },
+    { label: "Instagram", href: "https://www.instagram.com/vareno_develepors/" as string | null },
+    { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61597482926254" as string | null },
   ],
 };
 
 export const demoFormMessage =
   "Thank you. Your form has been validated successfully. This is a demonstration form, and no enquiry has been transmitted.";
+
+/** Social profiles that have a real link. */
+export const socialLinks = contact.social.filter((s): s is { label: string; href: string } => Boolean(s.href));
