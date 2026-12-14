@@ -33,7 +33,7 @@ export function Footer() {
             <p className="t-label mt-5 text-gold">{company.tagline}</p>
           </div>
 
-          <nav aria-label="Footer" className="md:col-span-3">
+          <nav aria-label="Footer" className="md:col-span-2">
             <h2 className="t-label text-white/40">Company</h2>
             <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-2.5 md:grid-cols-1">
               {allPages.slice(1).map((p) => (
@@ -59,11 +59,29 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="md:col-span-2">
+          <div className="md:col-span-3">
             <h2 className="t-label text-white/40">Contact</h2>
-            <address className="mt-5 space-y-2.5 not-italic">
-              <p>{contact.email.label}</p>
-              <p>{contact.phone.label}</p>
+            <address className="mt-5 space-y-4 not-italic">
+              <p>
+                {contact.address.map((l) => (
+                  <span key={l} className="block">
+                    {l}
+                  </span>
+                ))}
+              </p>
+              <p className="space-y-2.5">
+                {[contact.phone, contact.email].map((c) =>
+                  c.href ? (
+                    <a key={c.label} href={c.href} className={`block break-all ${linkCls}`}>
+                      {c.label}
+                    </a>
+                  ) : (
+                    <span key={c.label} className="block">
+                      {c.label}
+                    </span>
+                  ),
+                )}
+              </p>
             </address>
           </div>
         </div>

@@ -3,9 +3,9 @@
  * Leave `href` as null until a real link exists.
  */
 export const contact = {
-  address: ["[Office address line 1]", "[City, State, Postal code]", "[Country]"],
-  phone: { label: "[+00 00000 00000]", href: null as string | null },
-  email: { label: "[hello@your-domain.com]", href: null as string | null },
+  address: ["EEDEEYOU Iral, Kacheripadi", "Manjeri, Malappuram District", "Kerala, India"],
+  phone: { label: "+91 91439 93444", href: "tel:+919143993444" as string | null },
+  email: { label: "info@varenodevelopers.com", href: "mailto:info@varenodevelopers.com" as string | null },
   hours: ["Monday – Friday: [09:00 – 18:00]", "Saturday: [By appointment]"],
   /**
    * WhatsApp chat button. Set `number` in international format, digits only

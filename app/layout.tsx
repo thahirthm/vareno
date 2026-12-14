@@ -7,7 +7,7 @@ import { SiteLoader } from "@/components/layout/SiteLoader";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { MotionProvider } from "@/components/animations/MotionProvider";
 import { SITE_URL, company } from "@/data/company";
-import { socialLinks } from "@/data/contact";
+import { contact, socialLinks } from "@/data/contact";
 
 // Heading face: rounded geometric sans that echoes the VARENO wordmark.
 const quicksand = Quicksand({
@@ -54,6 +54,15 @@ const orgJsonLd = {
   description: company.description,
   slogan: company.tagline,
   sameAs: socialLinks.map((s) => s.href),
+  email: contact.email.label,
+  telephone: "+91-9143993444",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "EEDEEYOU Iral, Kacheripadi",
+    addressLocality: "Manjeri",
+    addressRegion: "Kerala",
+    addressCountry: "IN",
+  },
 };
 
 // Runs before paint: enables JS styles and decides whether the brand loader shows
