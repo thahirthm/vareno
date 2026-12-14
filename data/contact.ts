@@ -7,6 +7,11 @@ export const contact = {
   phone: { label: "+91 91439 93444", href: "tel:+919143993444" as string | null },
   email: { label: "info@varenodevelopers.com", href: "mailto:info@varenodevelopers.com" as string | null },
   /**
+   * Web3Forms access key: form submissions are emailed to the address registered with it.
+   * This key is designed to be public (it can only send to that inbox).
+   */
+  web3formsKey: "32a02329-9ee2-4348-a623-946412827095",
+  /**
    * WhatsApp chat button. Set `number` in international format, digits only
    * (country code + number, e.g. "9715XXXXXXXX"). While null, the button opens the Contact page.
    */

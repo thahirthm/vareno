@@ -3,9 +3,10 @@
 import { useState, type FormEvent, type ReactNode } from "react";
 import { company } from "@/data/company";
 import { contact } from "@/data/contact";
-import { draftBody, gmailUrl, mailtoUrl, openEmailDraft, type DraftTarget, type EmailDraft } from "@/lib/emailDraft";
+import { draftBody, gmailUrl, mailtoUrl, type EmailDraft } from "@/lib/emailDraft";
+import { submitToWeb3Forms } from "@/lib/web3forms";
 import { services } from "@/data/services";
-import { EMAIL_RE, FormSuccess, PHONE_RE, SelectField, SubmitButton, TextArea, TextField, type Errors } from "./fields";
+import { EMAIL_RE, FormSuccess, Honeypot, SendError, PHONE_RE, SelectField, SubmitButton, TextArea, TextField, type Errors } from "./fields";
 
 type Key =
   | "name"
@@ -78,18 +79,31 @@ function buildDraft(v: Record<Key, string>): EmailDraft {
   };
 }
 
-/** Project enquiry form. Opens a pre-filled email: Gmail on computers, the mail app on phones. */
+const FIELDS = (v: Record<Key, string>) => ({
+  Name: v.name,
+  "Company / Organization": v.organization,
+  Email: v.email,
+  Phone: v.phone,
+  "Project Location": v.location,
+  "Service Required": v.service,
+  "Budget Range": v.budget,
+  Timeline: v.timeline,
+  "Project Description": v.description,
+});
+
+/** Project enquiry form. Sends via Web3Forms; if that fails, offers a pre-filled email instead. */
 export function ProjectForm() {
   const [values, setValues] = useState(empty);
   const [errors, setErrors] = useState<Errors<Key>>({});
-  const [sent, setSent] = useState<{ target: DraftTarget; draft: EmailDraft } | null>(null);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [bot, setBot] = useState(false);
 
   const set = (k: Key) => (v: string) => {
     setValues((s) => ({ ...s, [k]: v }));
     if (errors[k]) setErrors((e) => ({ ...e, [k]: undefined }));
   };
 
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const found = validate(values);
     setErrors(found);
@@ -98,39 +112,36 @@ export function ProjectForm() {
       document.getElementById(`project-${first}`)?.focus();
       return;
     }
+    setStatus("sending");
     const draft = buildDraft(values);
-    setSent({ target: openEmailDraft(draft), draft });
+    const res = await submitToWeb3Forms(draft.subject, FIELDS(values), {
+      replyTo: values.email.trim(),
+      fromName: values.name.trim(),
+      botcheck: bot,
+    });
+    setStatus(res.ok ? "sent" : "error");
+    if (res.ok)
+      setTimeout(() => document.getElementById("project-form-top")?.scrollIntoView({ behavior: "smooth", block: "center" }), 50);
   };
 
-  if (sent)
+  if (status === "sent")
     return (
-      <FormSuccess
-        message={
-          sent.target === "gmail"
-            ? "Your project enquiry is ready in Gmail. Please press Send there to deliver it."
-            : "Your project enquiry is ready in your mail app. Please press Send there to deliver it."
-        }
-        onReset={() => {
-          setValues(empty);
-          setSent(null);
-        }}
-      >
-        <p className="mt-5 text-sm leading-relaxed text-muted">
-          Didn&rsquo;t open?{" "}
-          <a href={gmailUrl(sent.draft)} target="_blank" rel="noreferrer" className="font-semibold text-ink underline decoration-gold underline-offset-4 hover:text-gold-deep">
-            Open in Gmail
-          </a>{" "}
-          or{" "}
-          <a href={mailtoUrl(sent.draft)} className="font-semibold text-ink underline decoration-gold underline-offset-4 hover:text-gold-deep">
-            use your email app
-          </a>
-          , or write to us directly at {contact.email.label}.
-        </p>
-      </FormSuccess>
+      <div id="project-form-top">
+        <FormSuccess
+          message="Thank you. Your project enquiry has been sent, and our team will be in touch soon."
+          onReset={() => {
+            setValues(empty);
+            setStatus("idle");
+          }}
+        />
+      </div>
     );
 
+  const draft = buildDraft(values);
+
   return (
-    <form noValidate onSubmit={onSubmit} className="space-y-16">
+    <form id="project-form-top" noValidate onSubmit={onSubmit} className="space-y-16">
+      <Honeypot checked={bot} onChange={setBot} />
       <Group index="01" title="About you">
         <TextField id="project-name" label="Full Name" required autoComplete="name" value={values.name} onChange={set("name")} error={errors.name} />
         <TextField id="project-organization" label="Company or Organization" autoComplete="organization" value={values.organization} onChange={set("organization")} />
@@ -159,11 +170,10 @@ export function ProjectForm() {
         />
       </Group>
 
+      {status === "error" ? <SendError gmailHref={gmailUrl(draft)} mailtoHref={mailtoUrl(draft)} email={contact.email.label} /> : null}
       <div className="flex flex-col gap-4 border-t border-line pt-10 md:flex-row md:items-center md:justify-between">
-        <p className="max-w-sm text-xs text-muted">
-          Submitting opens a pre-filled email to {contact.email.label}. Nothing is stored on this website.
-        </p>
-        <SubmitButton>Submit Project Enquiry</SubmitButton>
+        <p className="max-w-sm text-xs text-muted">Your enquiry is sent securely to {contact.email.label}.</p>
+        <SubmitButton loading={status === "sending"}>Submit Project Enquiry</SubmitButton>
       </div>
     </form>
   );

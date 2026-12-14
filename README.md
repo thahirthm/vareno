@@ -49,4 +49,4 @@ Images are AI-generated concept visualizations stored in `public/images/` — re
 
 - Production domain: https://varenodevelopers.com (`SITE_URL` in `data/company.ts`).
 - Replace the bracketed placeholders, add the WhatsApp number and any further social links in `data/contact.ts`.
-- Forms validate in the browser only; connect a backend to receive enquiries.
+- Forms send enquiries through Web3Forms (access key in `data/contact.ts`); if sending fails, visitors are offered a pre-filled email instead.

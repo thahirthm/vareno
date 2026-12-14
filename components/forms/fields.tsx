@@ -128,17 +128,57 @@ export function SelectField({ options, ...p }: FieldProps & { options: string[] 
   );
 }
 
-export function SubmitButton({ children }: { children: ReactNode }) {
+export function SubmitButton({ children, loading = false }: { children: ReactNode; loading?: boolean }) {
   return (
     <button
       type="submit"
-      className="group inline-flex min-h-13 items-center gap-3 rounded-[2px] bg-gold px-8 py-4 text-[0.8125rem] font-semibold tracking-wide text-charcoal transition-colors duration-500 hover:bg-charcoal hover:text-white"
+      disabled={loading}
+      aria-busy={loading}
+      className="group inline-flex min-h-13 items-center gap-3 rounded-[2px] bg-gold px-8 py-4 text-[0.8125rem] font-semibold tracking-wide text-charcoal transition-colors duration-500 hover:bg-charcoal hover:text-white disabled:cursor-wait disabled:opacity-70 disabled:hover:bg-gold disabled:hover:text-charcoal"
     >
-      {children}
-      <span aria-hidden className="transition-transform group-hover:translate-x-1">
-        →
-      </span>
+      {loading ? "Sending…" : children}
+      {loading ? (
+        <span aria-hidden className="size-3.5 animate-spin rounded-full border-2 border-charcoal/30 border-t-charcoal" />
+      ) : (
+        <span aria-hidden className="transition-transform group-hover:translate-x-1">
+          →
+        </span>
+      )}
     </button>
+  );
+}
+
+/** Hidden spam trap: real visitors never see or tick it. */
+export function Honeypot({ checked, onChange }: { checked: boolean; onChange: (v: boolean) => void }) {
+  return (
+    <input
+      type="checkbox"
+      name="botcheck"
+      tabIndex={-1}
+      autoComplete="off"
+      aria-hidden
+      checked={checked}
+      onChange={(e) => onChange(e.target.checked)}
+      className="hidden"
+    />
+  );
+}
+
+/** Shown when sending fails: lets the visitor send the same details by email instead. */
+export function SendError({ gmailHref, mailtoHref, email }: { gmailHref: string; mailtoHref: string; email: string }) {
+  const link = "font-semibold text-ink underline decoration-gold underline-offset-4 hover:text-gold-deep";
+  return (
+    <div role="alert" className="border-l-2 border-[#a3412b] bg-[#a3412b]/[0.04] px-5 py-4 text-sm leading-relaxed text-ink/80">
+      Sorry, your message could not be sent just now. Please try again, or{" "}
+      <a href={gmailHref} target="_blank" rel="noreferrer" className={link}>
+        send it with Gmail
+      </a>
+      ,{" "}
+      <a href={mailtoHref} className={link}>
+        your email app
+      </a>{" "}
+      or write to us at {email}.
+    </div>
   );
 }
 
