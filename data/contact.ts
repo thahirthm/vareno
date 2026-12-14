@@ -12,7 +12,7 @@ export const contact = {
    * (country code + number, e.g. "9715XXXXXXXX"). While null, the button opens the Contact page.
    */
   whatsapp: {
-    number: null as string | null,
+    number: "919143993444" as string | null,
     message: "Hello VARENO DEVELOPERS, I would like to discuss an infrastructure project.",
   },
   /** Only entries with an href are shown on the site. */
